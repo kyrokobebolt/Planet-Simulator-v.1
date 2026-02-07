@@ -8,6 +8,7 @@ WIN = pygame.display.set_mode((WIDTH, HEIGHT))
 pygame.display.set_caption("PlanetSim")
 
 WHITE = (255, 255, 255)
+BLACK = (0, 0, 0)
 YELLOW = (255, 255, 0)
 BLUE = (100, 149, 237)
 GRAY = (80, 70, 81)
@@ -21,20 +22,31 @@ def main():
     sun = Planet(0, 0, 30, 1.98892e30, YELLOW)
     sun.sun = True
 
-    # mercury = Planet(-0.39 * Planet.AU, 0, 6, 3.3011e23, GRAY)
-    # venus = Planet(-0.72 * Planet.AU, 0, 15, 4.8675e24, GOLD)
-    earth = Planet(-1 * Planet.AU, 0, 16, 5.9722e24, BLUE)
-    # mars = Planet(-1.52 * Planet.AU, 0, 9, 6.3900e23, RED)
+    mercury = Planet(-0.387 * Planet.AU, 0, 8, 3.3011e23, GRAY)
+    mercury.y_vel = 47.4 * 1000
 
-    planets = [sun, earth]
+    venus = Planet(-0.723 * Planet.AU, 0, 14, 4.8675e24, GOLD)
+    venus.y_vel = 35.02 * 1000
+
+    earth = Planet(-1 * Planet.AU, 0, 16, 5.9722e24, BLUE)
+    earth.y_vel = 29.783 * 1000
+
+    mars = Planet(-1.524 * Planet.AU, 0, 12, 6.3900e23, RED)
+    mars.y_vel = 35.02 * 1000
+
+    planets = [sun, mercury, venus, earth, mars]
     
     while running:
+        clock.tick(60)
+        WIN.fill(BLACK)
+
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 running = False
 
         for planet in planets:
-            pygame.draw(planet)
+            planet.update_position(planets)
+            planet.draw(WIN)
 
         pygame.display.update()
 
