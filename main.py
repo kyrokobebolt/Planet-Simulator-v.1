@@ -3,7 +3,7 @@ import math
 from planetwork import Planet
 pygame.init()
 
-WIDTH = HEIGHT = 600
+WIDTH = HEIGHT = 800
 WIN = pygame.display.set_mode((WIDTH, HEIGHT))
 pygame.display.set_caption("PlanetSim")
 
@@ -19,20 +19,20 @@ def main():
     running = True
     clock = pygame.time.Clock()
 
-    sun = Planet(0, 0, 30, 1.98892e30, YELLOW)
+    sun = Planet(0, 0, 30, 1.98892e30, YELLOW, 0.1)
     sun.sun = True
 
-    mercury = Planet(-0.387 * Planet.AU, 0, 8, 3.3011e23, GRAY)
-    mercury.y_vel = 47.4 * 1000
+    mercury = Planet(-0.387 * Planet.AU, 0, 8, 3.3011e23, GRAY, 0.5)
+    mercury.y_vel = (47.4 * 1.16) * 1000 
 
-    venus = Planet(-0.723 * Planet.AU, 0, 14, 4.8675e24, GOLD)
-    venus.y_vel = 35.02 * 1000
+    venus = Planet(-0.723 * Planet.AU, 0, 14, 4.8675e24, GOLD, 1)
+    venus.y_vel = (35.02 * 1.16) * 1000
 
-    earth = Planet(-1 * Planet.AU, 0, 16, 5.9722e24, BLUE)
-    earth.y_vel = 29.783 * 1000
+    earth = Planet(-1 * Planet.AU, 0, 16, 5.9722e24, BLUE, 1)
+    earth.y_vel = (29.783 * 1.16) * 1000 
 
-    mars = Planet(-1.524 * Planet.AU, 0, 12, 6.3900e23, RED)
-    mars.y_vel = 35.02 * 1000
+    mars = Planet(-1.524 * Planet.AU, 0, 12, 6.3900e23, RED, 3)
+    mars.y_vel = (24.07 * 1.16) * 1000
 
     planets = [sun, mercury, venus, earth, mars]
     
